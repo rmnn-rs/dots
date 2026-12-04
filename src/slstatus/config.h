@@ -21,7 +21,7 @@ static struct arg args[] = {
 	{ ram_used,       "^c#88C0D0^ ^d^ %s ",                      NULL,                                        5, {0}, 0 },
 	{ ram_perc,       "^c#88C0D0^ ^d^ %s%% ^c#4C566A^  ^d^",    NULL,                                        5, {0}, 0 },
 	{ get_wall_info,  " %s ^c#4C566A^  ^d^",                     NULL,                                        0, {0}, 0 },
-	{ vol_perc,       "^c#ffffff^ %s ^d^ ^c#4C566A^ ^d^",       "ivsIVS",                                     0, {0}, 0 },
+	{ vol_perc,       "^c#ffffff^ %s ^d^ ^c#4C566A^ ^d^",       "IVSivs",                                     0, {0}, 0 },
 	{ music_status,   "%s   ",                                   "nit",                                        1, {0}, 0 },
 
 
@@ -36,7 +36,7 @@ static struct evsrc evsrcs[] = {
 	{ ev_uevent_init, ev_uevent_drain, { battery_state, battery_perc }, 0 }, /* AC plug / battery state */
 	{ ev_link_init,   ev_link_drain,   { wifi_perc, wifi_essid },       0 }, /* carrier, (dis)association */
 	{ ev_mpd_init,    ev_mpd_drain,    { music_status },                0 }, /* MPD idle: play/pause/track */
-	{ ev_wall_init,   ev_wall_drain,   { get_wall_info },               0 }, /* wallman push: wall changed */
+	{ ev_wall_init,   ev_wall_drain,   { get_wall_info },               0 }, /* wallman wall changed */
 	{ ev_vol_init,    ev_vol_drain,    { vol_perc },                    0 }, /* ALSA Master: volume / mute */
 };
 

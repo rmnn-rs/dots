@@ -54,22 +54,13 @@ static int
 wall_sock_path(char *dest, size_t len)
 {
     const char *runtime = getenv("XDG_RUNTIME_DIR");
-    const char *display = getenv("WAYLAND_DISPLAY");
-    const char *s;
+    const char *display = getenv("DISPLAY");
     char uid_str[12], fallback[32];
     char *p;
 
     fast_utoa((int)getuid(), uid_str);
-    if (!display || strncmp(display, "wayland-", 8) || !display[8])
-        display = "wayland-0";
-
-    for (s = display + 8; *s; s++) {
-        if (*s < '0' || *s > '9') {
-            display = "wayland-0";
-            break;
-        }
-    }
-
+    if (!display || display[0] != ':')
+        display = ":0";
     if (!runtime || runtime[0] != '/') {
         p = put(fallback, "/run/user/");
         p = put(p, uid_str);

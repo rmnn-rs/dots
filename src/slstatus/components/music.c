@@ -46,7 +46,7 @@ music_status(const char *fmt)
     /* 1. Persistent connection management with throttling */
     if (!conn) {
         if (now < next_retry) {
-            return "^c#BF616A^  ^d^";
+            return "^c#f16161^  ^d^";
         }
         conn = mpd_connection_new(NULL, 0, 3000);
         if (!conn || mpd_connection_get_error(conn) != MPD_ERROR_SUCCESS) {
@@ -55,7 +55,7 @@ music_status(const char *fmt)
                 conn = NULL;
             }
             next_retry = now + 10;
-            return "^c#BF616A^  ^d^";
+            return "^c#f16161^  ^d^";
         }
     }
 
@@ -64,7 +64,7 @@ music_status(const char *fmt)
         mpd_connection_free(conn);
         conn = NULL;
         next_retry = now + 10;
-        return "^c#BF616A^  ^d^";
+        return "^c#f16161^  ^d^";
     }
 
     struct mpd_status *status = mpd_run_status(conn);
@@ -79,7 +79,7 @@ music_status(const char *fmt)
             conn = NULL;
             next_retry = now + 10;
         }
-        return "^c#BF616A^  ^d^";
+        return "^c#f16161^  ^d^";
     }
 
     /* 4. Metadata extraction and extension removal */
@@ -103,8 +103,8 @@ music_status(const char *fmt)
     /* 6. Playback state icon */
     enum mpd_state state = mpd_status_get_state(status);
     const char *icon = (state == MPD_STATE_PLAY)
-                     ? "^c#A3BE8C^  ^d^"
-                     : "^c#81A1C1^  ^d^";
+                     ? "^c#7cb987^  ^d^"
+                     : "^c#6296ea^  ^d^";
 
     /* 7. Elapsed/total time */
     unsigned int elapsed = mpd_status_get_elapsed_time(status);

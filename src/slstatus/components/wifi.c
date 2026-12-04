@@ -42,7 +42,7 @@ wifi_perc(const char *interface)
         if (!(fp = fopen("/proc/net/wireless", "r")))
 //            return "📶 ?%";
 //            return "  ?%";
-	    return "^c#88D0C0^  ^c#FFFFFF^?%";
+	    return "^c#6296ea^  ^c#FFFFFF^?%";
 
         cur = 0;
         while (fgets(line, sizeof(line), fp)) {
@@ -62,7 +62,7 @@ wifi_perc(const char *interface)
 
 //        return bprintf("📶 %d%%", percent);
 //        return bprintf("  %d%%", percent);
-	return bprintf("^c#88D0C0^  ^c#FFFFFF^%d%%", percent);
+	return bprintf("^c#6296ea^  ^c#FFFFFF^%d%%", percent);
 
     }
 

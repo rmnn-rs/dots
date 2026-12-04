@@ -336,7 +336,7 @@ static int write_norm(const char *sql, const char *a, const char *b) {
 }
 
 int walldb_level(const char *s) {
-    static const char *const names[] = { "unrated", "sfw", "sketchy", "nsfw" };
+    static const char *const names[] = { "unrated", "s", "k", "n" };
     for (int i = 0; i < 4; i++)
         if (!strcasecmp(s, names[i])) return i;
     return (s[0] >= '0' && s[0] <= '3' && !s[1]) ? s[0] - '0' : -1;   /* s[1] only read once s[0] is a digit */
@@ -490,7 +490,7 @@ int walldb_tag(const char *path, const char *tag, int add) {
 }
 
 int walldb_info(const char *path) {
-    static const char *const label[] = { "unrated", "SFW", "Sketchy", "NSFW" };
+    static const char *const label[] = { "unrated", "S", "K", "N" };
     sqlite3_stmt *st;
     int rc = -1;
 
@@ -822,7 +822,7 @@ int walldb_scan(const char *root, const char *const *tiers, int ntiers, int *ski
     for (int i = 0; i < ntiers; i++) {
         size_t nl;
         if (tier_arg(tiers[i], &nl) == -1) {
-            fprintf(stderr, "walldb: bad tier '%s' (want Folder=0..3, Folder=SFW|Sketchy|NSFW, or Folder=- to forget it)\n", tiers[i]);
+            fprintf(stderr, "walldb: bad tier '%s' (want Folder=0..3, Folder=S|K|N, or Folder=- to forget it)\n", tiers[i]);
             return -1;
         }
     }

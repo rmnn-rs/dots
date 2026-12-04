@@ -5,10 +5,10 @@
  *
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font = "Terminus:pixelsize=14:antialias=false:autohint=false";
-//static char *font = "JetBrainsMono:pixelsize=14:antialias=true:autohint=false";
-static char *font2[] = { "Terminus:pixelsize=12:antialias=false:autohint=false" };
-//static char *font2[] = { "JetBrainsMono:pixelsize=12:antialias=true:autohint=false" };
+//static char *font = "Terminus:pixelsize=14:antialias=false:autohint=false";
+static char *font = "JetBrainsMono:pixelsize=13:antialias=true:autohint=false";
+//static char *font2[] = { "Terminus:pixelsize=12:antialias=false:autohint=false" };
+static char *font2[] = { "JetBrainsMono:pixelsize=11:antialias=true:autohint=false" };
 static int borderpx = 5;
 
 /*
@@ -86,7 +86,7 @@ const int boxdraw_braille = 0;
  * bell volume. It must be a value between -100 and 100. Use 0 for disabling
  * it
  */
-static int bellvolume = 0;
+static int bellvolume = 100;
 
 /* default TERM value */
 char *termname = "st-256color";
@@ -110,7 +110,8 @@ unsigned int tabspaces = 8;
 
 /* bg opacity */
 //float alpha = 0.60;
-float alpha = 0.75;
+//float alpha = 0.75;
+float alpha = 0.80;
 float alphaOffset = 0.0;
 float alphaUnfocus;
 
@@ -133,7 +134,7 @@ static const char *colorname[] = {
 	"#81C8BE",
 	"#A5ADCE",*/
 
-	"#2e3436", // hard contrast: #1d2021 / soft contrast: #32302f
+/*	"#2e3436", // hard contrast: #1d2021 / soft contrast: #32302f
 	"#cc0000",
 	"#4e9a06",
 	"#c4a000",
@@ -149,13 +150,51 @@ static const char *colorname[] = {
 //	"#31748f",
 	"#ad7fa8",
 	"#34e2e2",
-	"#eeeeec",
+	"#eeeeec",*/
 
+/*	"#1b1b1b", // black
+	"#f16161", // red
+	"#7cb987", // green
+	"#ddc74c", // yellow
+	"#6296ea", // blue
+	"#be6dee", // magenta
+	"#49bac8", // cyan
+	"#bebebe", // white
+	"#808080", // bright black
+	"#ff8985", // bright red
+	"#97d5a0", // bright green
+	"#fae365", // bright yellow
+	"#84b3ff", // bright blue
+	"#d68eff", // bright magenta
+	"#49bac8", // bright cyan
+	"#eeeeee", // bright white*/
+
+	"#0d0c0c", // black (bg)
+	"#c4746e", // red
+	"#8a9a7b", // green
+	"#c4b28a", // yellow
+	"#8ba4b0", // blue
+	"#a292a3", // magenta
+	"#8ea4a2", // cyan
+	"#c5c9c5", // white (fg)
+	"#a6a69c", // bright black
+	"#e46876", // bright red
+	"#87a987", // bright green
+	"#e6c384", // bright yellow
+	"#7fb4ca", // bright blue
+	"#938aa9", // bright magenta
+	"#7aa89f", // bright cyan
+	"#c8c093", // bright white
 
 	[255] = 0,
 	// more colors can be added after 255 to use with DefaultXX
-	"#add8e6", // 256 -> cursor
-	"#555555", // 257 -> rev cursor
+//	"#add8e6", // 256 -> cursor
+//	"#555555", // 257 -> rev cursor
+
+	// more colors can be added after 255 to use with DefaultXX
+	"#c4c4c4", /* 256 -> cursor */
+	"#1b1b1b", /* 257 -> rev cursor */
+
 /*OG #303446*/	"#1e222a", /* 258 -> bg */
 /*OG #C6D0F5*/	"#C6D0F5", /* 259 -> fg */
 /*
@@ -189,11 +228,17 @@ static const char *colorname[] = {
  * Default colors (colorname index)
  * foreground, background, cursor, reverse cursor
  */
-unsigned int defaultfg = 256;
+/*unsigned int defaultfg = 256;
 unsigned int defaultbg = 257;
 unsigned int defaultcs = 256;
 unsigned int defaultrcs = 257;
-unsigned int background = 270;
+unsigned int background = 270;*/
+
+unsigned int defaultfg = 7;   /* #bebebe (or 15 for #eeeeee) */
+unsigned int defaultbg = 0;   /* #1b1b1b */
+unsigned int defaultcs = 7;   /* #bebebe (or 15 for #eeeeee) */
+unsigned int defaultrcs = 0;  /* #1b1b1b */
+unsigned int background = 0;  /* #1b1b1b */
 
 /*unsigned int defaultfg = 7;
 unsigned int defaultbg = 0;

@@ -81,7 +81,7 @@
     "  -c, --cats                      print the categories (name, walls, unrated, hidden)\n" \
     "\n" \
     "terms:\n" \
-    "  <level>   0 unrated, 1 SFW, 2 Sketchy, 3 NSFW (names work too)\n" \
+    "  <level>   0 unrated, 1 S, 2 K, 3 N (names work too)\n" \
     "  <view>    *  everything     ?  inbox (unrated or uncategorised)\n" \
     "            <cat>  a category     @<tag>  a tag\n" \
     "\n" \
@@ -731,7 +731,7 @@ static int db_command(const struct sockaddr_un *addr, int argc, char **argv) {
     } else if (!strcmp(c, "--ct") && argc > 2) {                /* ct <Category> <folder> [level]: a physical folder; level rates the unrated ones */
         int lvl = argc > 3 ? walldb_level(argv[3]) : 0, rated = 0;
         int n = (argc > 3 && lvl < 1) ? -1 : walldb_set_category_folder(argv[2], argv[1], lvl, &rated);
-        if (n < 0) { fputs("Error: --ct failed (usage: --ct <Category|-> <folder> [SFW|Sketchy|NSFW])\n", stderr); return 1; }
+        if (n < 0) { fputs("Error: --ct failed (usage: --ct <Category|-> <folder> [S|K|N])\n", stderr); return 1; }
         printf("categorized %d\n", n);
         if (rated) printf("rated %d unrated as %s\n", rated, argv[3]);
         unrated_hint(argv[1]);

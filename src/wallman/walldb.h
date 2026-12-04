@@ -6,8 +6,7 @@
 /*
  * Wallpaper library database (<base>.db). Rows are keyed by path relative to
  * the master dir and carry a display name, one category, a purity (0 unrated,
- * 1 SFW, 2 Sketchy, 3 NSFW) and any number of tags. A category is just an exact
- * name: "Anime/Eva" is a category of its own, not a child of "Anime".
+ * 1 S, 2 K, 3 N) and any number of tags. A category is just an exact
  *
  * Views: "*" everything rated, "?" inbox (unrated or no category),
  * "Category" (exactly that category), "@tag" (includes "tag/..." children).
